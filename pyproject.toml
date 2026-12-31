@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kubernetes-traps"
+version = "0.1.0"
+description = "Scan Kubernetes manifests for traps: privileged containers, root users, host namespaces, :latest images, missing requests and limits, plaintext secrets, wildcard RBAC, cluster-admin bindings, ingress without TLS, selectors that match nothing, deprecated apiVersions, cpu/memory unit traps"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+kubernetes-traps = "kubernetes_traps.cli:main"
+
+[tool.setuptools]
+packages = ["kubernetes_traps"]
